@@ -163,7 +163,7 @@ nav {
     display: flex;
     flex-direction: column;
     gap: 30px;
-    padding: 0 40px;
+    padding: 0 35px;
 }
 
 nav a {
@@ -178,7 +178,7 @@ nav a {
     justify-content: flex-start;
     align-items: center;
     gap: 20px;
-
+    min-width: fit-content;
     padding: 10px 10px;
     /* height: 100vh; */
 }
@@ -205,13 +205,6 @@ nav a {
     gap: 30px;
 }
 
-/* .dieu-huong-footer {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 10px;
-
-} */
 
 .noi-dung-chinh {
 
@@ -224,7 +217,7 @@ nav a {
     justify-content: flex-start;
     align-items: flex-start;
     gap: 25px;
-
+    /* position: relative; */
     background-color: white;
     padding: 10px 20px;
     border-radius: 10px;
@@ -247,28 +240,31 @@ nav a {
 
 }
 
-.dang-bai textarea {
+.dang-bai input {
     width: 100%;
-    padding: 15px;
+    padding: 10px;
     border-radius: 15px;
     border: 1px solid #ccc;
 
 }
 
 .btn-dang-bai {
-    background-color: #1877f2;
+    background-color: #000080;
     color: white;
     border: none;
     font-weight: bold;
-    padding: 10px 20px;
+    padding: 10px;
     border-radius: 10px;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 10px;
-    width: fit-content;
+    min-width: fit-content;
+    height: fit-content;
 
 }
+
+
 
 .bai-viet {
     background-color: white;
@@ -301,4 +297,45 @@ nav a {
 .bai-viet-header>div>p {
     font-size: 15px;
     color: rgb(33, 33, 33);
+}
+
+.bai-viet-body {
+    margin-bottom: 15px;
+}
+
+.bai-viet-body>p {
+    font-size: 19px;
+    margin-top: 7px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.bai-viet-body>b {
+    color: rgb(165, 0, 0);
+    font-size: 20px;
+}
+
+.bai-viet-body>a {
+    color: rgb(0, 0, 255);
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+.btn-tac-dong {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 50px;
+}
+
+.btn {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 18px;
+
+
 }

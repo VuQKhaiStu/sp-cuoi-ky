@@ -17,18 +17,9 @@
             <h1>EDUKA</h1>
         </div>
         <div class="search">
-            <!-- <img class="icon" src="/assets/icons/search.png" alt="search"> -->
             <input type="search" placeholder="Tìm kiếm giáo trình, tài liệu, bài viết......" required>
             <button type="submit"><img class="icon" src="/assets/icons/search.png" alt="search"></button>
         </div>
-
-        <!-- <div class="user">
-            <button type="submit" id="btn-thong-bao"><img class="icon" src="/assets/icons/thong-bao.png"
-                    alt="thong-bao"></button>
-            <button type="submit" id="btn-user"><img class="icon" src="/assets/icons/user.png"
-                    alt="nguoi-dung"></button>
-        </div> -->
-
     </header>
     <main>
         <div>
@@ -42,7 +33,7 @@
             <nav>
                 <div class="dieu-huong" id="trang-chu">
                     <img class="icon" src="/assets/icons/nha.png" alt="nha">
-                    <a href="../index.html">Trang chủ</a>
+                    <a href="./trangchu.html">Trang chủ</a>
                 </div>
                 <div class="dieu-huong">
                     <img class="icon" src="/assets/icons/banbe.png" alt="banbe">
@@ -50,11 +41,15 @@
                 </div>
                 <div class="dieu-huong">
                     <img class="icon" src="/assets/icons/daluu.png" alt="daluu">
-                    <a href="hoidap.html">Đã lưu</a>
+                    <a href="luutru.html">Đã lưu</a>
                 </div>
                 <div class="dieu-huong">
                     <img class="icon" src="/assets/icons/hoso.png" alt="hoso">
                     <a href="hoso.html">Hồ sơ</a>
+                </div>
+                <div class="dieu-huong">
+                    <img class="icon" src="/assets/icons/kiemduyet.png" alt="kiemduyet">
+                    <a href="dangxuat.html">Kiểm duyệt</a>
                 </div>
                 <div id="dang-xuat">
                     <div class="dieu-huong">
@@ -71,10 +66,10 @@
 
                 <img class="avatar" src="/assets/icons/user-mau.png" alt="nguoi-dung">
                 <form>
-                    <textarea placeholder="Bạn đang nghĩ gì?" required></textarea>
-                    <button type="submit" class="btn-dang-bai"><img class="icon" src="/assets/icons/dang-bai.png"
-                            alt="dang-bai"> Đăng
-                        bài</button>
+                    <input type="text" placeholder="Bạn đang nghĩ gì?">
+                    <a href="dangbai.html" style="color: white; text-decoration: none; " class="btn-dang-bai">
+                        <img class="icon" src="/assets/icons/dang-bai.png" alt="dang-bai">
+                        Đăng bài</a>
                 </form>
 
             </div>
@@ -87,7 +82,7 @@
                             </span><span>Nhóm: Tài liệu học tập</span></p>
                     </div>
                 </div>
-                <div>
+                <div class="bai-viet-body">
                     <h1>Giáo trình môn học Toán rời rạc</h1>
                     <p>Học phần Toán rời rạc đang được giảng dạy theo đúng nội dung trong giáo trình này, số trang của
                         Chương 5 là 60 trong tổng khoảng 200 trang. Cô gửi hình ảnh bìa của sách và kèm mục lục.
@@ -100,18 +95,19 @@
                     </b><br>
                     <a href="../assets/Muc luc_GT Toan roi rac_2026.pdf" target="_blank">Xem mục lục</a>
                 </div>
-                <div>
-                    <button type="submit" class="btn-like"><img class="icon" src="/assets/icons/like.png" alt="like">
+                <div class="btn-tac-dong">
+                    <button type="submit" class="btn"><img class="icon" src="/assets/icons/like.png" alt="like">
                         Thích</button>
-                    <button type="submit" class="btn-comment"><img class="icon" src="/assets/icons/comment.png"
-                            alt="comment"> Bình luận</button>
-                    <button type="submit" class="btn-share"><img class="icon" src="/assets/icons/share.png" alt="share">
+                    <button type="submit" class="btn"><img class="icon" src="/assets/icons/comment.png" alt="comment">
+                        Bình luận</button>
+                    <button type="submit" class="btn"><img class="icon" src="/assets/icons/share.png" alt="share">
                         Chia sẻ</button>
-                    <button type="submit" class="btn-save"><img class="icon" src="/assets/icons/bao-cao.png"
-                            alt="save">Báo cáo</button>
+                    <button type="submit" class="btn"><img class="icon" src="/assets/icons/bao-cao.png" alt="save">Báo
+                        cáo</button>
                 </div>
             </div>
         </div>
+
     </main>
     <script src="../js/trangchu.js"></script>
 </body>
