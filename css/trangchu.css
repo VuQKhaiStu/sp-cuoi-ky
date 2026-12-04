@@ -205,13 +205,6 @@ nav a {
     gap: 30px;
 }
 
-.dieu-huong-footer {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 10px;
-
-}
 
 .noi-dung-chinh {
 
@@ -256,7 +249,7 @@ nav a {
 }
 
 .btn-dang-bai {
-    background-color: #1877f2;
+    background-color: #000080;
     color: white;
     border: none;
     font-weight: bold;
