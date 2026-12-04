@@ -1,0 +1,304 @@
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    height: 70px;
+}
+
+header div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    flex: 0.5;
+}
+
+.logo>img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+}
+
+.logo>h1 {
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 2;
+    position: relative;
+}
+
+.search>input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+
+}
+
+.search>icon {
+    position: absolute;
+    right: 15px;
+}
+
+.search button {
+    position: absolute;
+    right: 15px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.icon {
+    width: 25px;
+}
+
+.user {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 50px;
+    margin-right: 20px;
+    flex: 3;
+}
+
+.user button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+#btn-thong-bao:hover {
+    transform: scale(1.1);
+
+}
+
+#btn-user:hover {
+    transform: scale(1.1);
+
+}
+
+#btn-user {
+    padding: 7px;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+main {
+    background-color: #f5f5f5;
+    display: flex;
+
+
+}
+
+aside {
+    width: 250px;
+    height: calc(100vh - 70px);
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    /* padding: 30px 40px; */
+    box-sizing: border-box;
+    border-right: 1px solid #ccc;
+
+}
+
+.trang-tai-lieu {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    padding: 20px 20px 0 20px;
+
+}
+
+.trang-tai-lieu .dau-huy {
+    background-color: transparent;
+    border: none;
+}
+
+.dau-huy:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.trang-tai-lieu .dau-huy .icon {
+    width: 15px;
+}
+
+#btn-menu {
+    border: none;
+    padding: 10px 10px;
+    background-color: #1877f2;
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    display: none;
+    margin-top: 10px;
+
+}
+
+#btn-menu:hover {
+    cursor: pointer;
+}
+
+nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 0 40px;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.dieu-huong {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 20px;
+
+    padding: 10px 10px;
+    /* height: 100vh; */
+}
+
+.dieu-huong:hover {
+    /* transform: scale(1.1); */
+    background-color: gray;
+    /* padding: 0 7px; */
+    border-radius: 10px;
+    /* display: block; */
+
+}
+
+
+#dang-xuat {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    border-top: 1px solid #ccc;
+    padding-top: 30px;
+    gap: 30px;
+}
+
+.dieu-huong-footer {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+
+}
+
+.noi-dung-chinh {
+
+    padding: 30px 20px;
+    width: 65%;
+}
+
+.dang-bai {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 25px;
+
+    background-color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: #ccc solid 1px;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+
+}
+
+.dang-bai form {
+    display: flex;
+    width: 70%;
+    flex-direction: column;
+    gap: 10px;
+
+}
+
+.dang-bai textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid #ccc;
+
+}
+
+.btn-dang-bai {
+    background-color: #1877f2;
+    color: white;
+    border: none;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+
+}
+
+.bai-viet {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: #ccc solid 1px;
+
+}
+
+.bai-viet-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 7px;
+}
+
+.bai-viet-header>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+}
+
+.bai-viet-header>div>b {
+    font-size: 20px;
+}
+
+.bai-viet-header>div>p {
+    font-size: 15px;
+    color: rgb(33, 33, 33);
+}
