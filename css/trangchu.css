@@ -205,13 +205,13 @@ nav a {
     gap: 30px;
 }
 
-.dieu-huong-footer {
+/* .dieu-huong-footer {
     display: flex;
     justify-content: flex-start;
     align-items: center;
     gap: 10px;
 
-}
+} */
 
 .noi-dung-chinh {
 
@@ -242,7 +242,7 @@ nav a {
 .dang-bai form {
     display: flex;
     width: 70%;
-    flex-direction: column;
+    flex-direction: row;
     gap: 10px;
 
 }
