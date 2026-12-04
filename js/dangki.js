@@ -5,47 +5,80 @@ const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirm-password");
 formDangKi.addEventListener("submit", function (event) {
     event.preventDefault();
-
-    const tenDangNhap = nameAccountInput.value;
-    const email = emailInput.value;
+    const tenDangNhap = nameAccountInput.value.trim();
+    const email = emailInput.value.trim();
     const matKhau = passwordInput.value;
     const xacNhanMk = confirmPasswordInput.value;
-
-    if (tenDangNhap === "" || email === "" || matKhau === "" || xacNhanMk === "") {
-        thongBaoThieuThongTin.style.display = "flex";
+    if (
+        tenDangNhap === "" ||
+        email === "" ||
+        matKhau === "" ||
+        xacNhanMk === ""
+    ) {
+        alert("Bạn phải nhập đầy đủ thông tin đăng ký!");
         return;
     }
 
     if (matKhau !== xacNhanMk) {
-        alert("Mật khẩu xác nhận không khớp!!!")
+        alert("Mật khẩu xác nhận không khớp!");
         return;
     }
 
-    const duLieuTk = localStorage.getItem("dsTk");
-
     let dsTk = [];
 
-    if (duLieuTk) {
-        dsTk = JSON.parse(duLieuTk);
-    }
-    for (let i = 0; i < dsTk.length; i++) {
-        if (dsTk[i].tenDangNhap === tenDangNhap) {
-            alert("Tên đăng nhập đã tồn tại!!!")
-            return;
+    try {
+        const duLieuTk = localStorage.getItem("dsTk");
+
+        if (duLieuTk) {
+            dsTk = JSON.parse(duLieuTk);
         }
-        if (dsTk[i].email === email) {
-            alert("Email đã được sử dụng!!!")
+
+        if (!Array.isArray(dsTk)) {
+            alert("Dữ liệu tài khoản không hợp lệ!");
             return;
         }
 
+    } catch (error) {
+        console.error("Lỗi đọc danh sách tài khoản:", error);
+        alert("Không thể đọc dữ liệu tài khoản!");
+        return;
     }
+    for (let i = 0; i < dsTk.length; i++) {
+
+        if (
+            dsTk[i].tenDangNhap.toLowerCase() ===
+            tenDangNhap.toLowerCase()
+        ) {
+            alert("Tên đăng nhập đã tồn tại!");
+            return;
+        }
+    }
+    let accountIdMoi = 1;
+
+    for (let i = 0; i < dsTk.length; i++) {
+        if (Number(dsTk[i].account_id) >= accountIdMoi) {
+            accountIdMoi = Number(dsTk[i].account_id) + 1;
+        }
+    }
+
     const tkMoi = {
+        account_id: accountIdMoi,
         tenDangNhap: tenDangNhap,
-        email: email,
-        matKhau: matKhau
+        matKhau: matKhau,
+        status: "ACTIVE"
     };
 
     dsTk.push(tkMoi);
-    localStorage.setItem("dsTk", JSON.stringify(dsTk));
-    thongBaoDangKi.style.display = "flex";
+
+    try {
+        localStorage.setItem("dsTk", JSON.stringify(dsTk));
+    } catch (error) {
+        console.error("Lỗi lưu tài khoản:", error);
+        alert("Đăng ký không thành công!");
+        return;
+    }
+
+    alert("Đăng ký tài khoản thành công!");
+
+    window.location.href = "dangnhap.html";
 });
