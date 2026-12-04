@@ -16,20 +16,33 @@ header>div:first-child {
     padding: 10px 200px;
 }
 
-header>div:first-child>img {
-    width: 50px;
-    height: 50px;
-    margin-right: 10px;
-    background-color: white;
-    border-radius: 50%;
+header>div:first-child>h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 30px;
+    font-weight: bold;
+    color: #f5f5f5;
+
+    width: auto;
+    height: auto;
+    margin: 0;
+    margin-right: 100px;
+
+    background-color: transparent;
+    border-radius: 0;
+    white-space: nowrap;
     flex-shrink: 0;
 }
 
-header>div:first-child>h1 {
-    font-size: 30px;
-    margin-right: 250px;
-    white-space: nowrap;
+header>div:first-child>h1>img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    display: block;
 }
+
 
 header>div:first-child>nav {
     display: flex;
@@ -178,7 +191,7 @@ header>div:last-child>div:last-child>img {
     font-size: 30px;
 }
 
-#gioi-thieu>div>h3>img {
+#gioi-thieu>div>h2>img {
     width: 40px;
     height: 40px;
     margin-right: 5px;
@@ -202,13 +215,13 @@ header>div:last-child>div:last-child>img {
     padding-bottom: 50px;
 }
 
-#tinh-nang>h3 {
+#tinh-nang>h2 {
     color: #000080;
     margin-bottom: 20px;
     font-size: 30px;
 }
 
-#tinh-nang>h3>img {
+#tinh-nang>h2>img {
     width: 40px;
     height: 40px;
     margin-right: 5px;
@@ -337,14 +350,14 @@ header>div:last-child>div:last-child>img {
     margin-bottom: 30px;
 }
 
-#quy-dinh>h3 {
+#quy-dinh>h2 {
     margin-top: 20px;
     margin-bottom: 20px;
     font-size: 30px;
     text-decoration: underline;
 }
 
-#quy-dinh>h3>img {
+#quy-dinh>h2>img {
     width: 35px;
     height: 35px;
     margin-right: 5px;
@@ -463,4 +476,45 @@ footer>p {
     background-color: #000080;
     color: white;
     cursor: pointer;
+}
+#bv-public {
+    background-color: #f5f5f5;
+    padding: 40px 200px;
+    color: #000080;
+}
+
+#bv-public>h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+#bv-public>.mo-ta-bv {
+    font-size: 18px;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+#ds-bai-viet-public {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#trang-thai-trong {
+    grid-column: 1 / -1;
+    background-color: #ffffff;
+    border: 1px dashed #000080;
+    border-radius: 15px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+#trang-thai-trong>h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+#trang-thai-trong>p {
+    font-size: 16px;
+    line-height: 1.5;
 }
