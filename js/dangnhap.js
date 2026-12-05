@@ -2,13 +2,11 @@ const formDangNhap = document.getElementById("form-dang-nhap");
 const accountInput = document.getElementById("account");
 const passwordInput = document.getElementById("password");
 
-// Xử lý đăng nhập
 formDangNhap.addEventListener("submit", function (event) {
     event.preventDefault();
     const thongTinAccount = accountInput.value.trim();
     const matKhau = passwordInput.value;
 
-    // Kiểm tra thông tin bắt buộc
     if (thongTinAccount === "" || matKhau === "") {
         alert("Bạn phải nhập đủ thông tin để đăng nhập!");
         return;
@@ -37,13 +35,7 @@ formDangNhap.addEventListener("submit", function (event) {
 
     for (let i = 0; i < dsTk.length; i++) {
 
-        if (
-            dsTk[i].tenDangNhap.toLowerCase() ===
-            thongTinAccount.toLowerCase() ||
-
-            dsTk[i].email.toLowerCase() ===
-            thongTinAccount.toLowerCase()
-        ) {
+        if ( dsTk[i].tenDangNhap.toLowerCase() === thongTinAccount.toLowerCase()) {
             taiKhoanTimDuoc = dsTk[i];
             break;
         }

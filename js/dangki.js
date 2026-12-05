@@ -1,6 +1,5 @@
 const formDangKi = document.getElementById("form-dang-ki");
 const nameAccountInput = document.getElementById("name-account");
-const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirm-password");
 formDangKi.addEventListener("submit", function (event) {
