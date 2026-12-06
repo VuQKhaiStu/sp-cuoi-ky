@@ -91,6 +91,12 @@ function kiemTraDangNhap(){
         window.location.href = "../pages/dangnhap.html";
         return false;
     }
+    const taiKhoan = layTaiKhoanHienTai();
+    if (taiKhoan === null) {
+        alert("Không tìm thấy thông tin tài khoản!");
+        dangXuat();
+        return false;
+    }
     if (taiKhoan.status === "LOCKED") {
         alert("Tài khoản của bạn đã bị khoá! Vui lòng liên hệ quản trị viên để được hỗ trợ.");
         dangXuat();
@@ -116,3 +122,4 @@ function dangXuat() {
     sessionStorage.removeItem(KEY_SESSION);
     window.location.href = "../pages/dangnhap.html";
 }
+khoiTaoTaiKhoanAdmin();
