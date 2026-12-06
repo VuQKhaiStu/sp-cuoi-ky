@@ -91,7 +91,7 @@ function kiemTraDangNhap(){
         window.location.href = "../pages/dangnhap.html";
         return false;
     }
-    if (taiKhoa.status === "LOCKED") {
+    if (taiKhoan.status === "LOCKED") {
         alert("Tài khoản của bạn đã bị khoá! Vui lòng liên hệ quản trị viên để được hỗ trợ.");
         dangXuat();
         return false;
