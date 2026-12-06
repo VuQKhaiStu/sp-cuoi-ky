@@ -47,8 +47,9 @@ function khoiTaoTaiKhoanAdmin() {
         full_name: "Quản trị viên EDUKA",
         role: "ADMIN",
         status: "ACTIVE",
+        bio: null,
         created_at: layThoiGianHienTai(),
-        update_at: null
+        updated_at: null
     };
     danhSach.push(taiKhoanAdmin);
     luuDanhSachTaiKhoan(danhSach);

@@ -40,8 +40,9 @@ formDangKi.addEventListener("submit", function (event){
         full_name: fullName,
         role: "USER",
         status: "ACTIVE",
+        bio: null,
         created_at: layThoiGianHienTai(),
-        update_at: null
+        updated_at: null
     };
     // Thêm tài khoản mới vào danh sách và lưu vào localStorage
     danhSachTaiKhoan.push(taiKhoanMoi);
