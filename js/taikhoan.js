@@ -1,160 +1,118 @@
-let session = null;
-function khoiTaoSession() {
+const KEY_ACCOUNT = "ACCOUNT";
+const KEY_SESSION = "session";
+//Hàm lấy thời gian hiện tại
+function layThoiGianHienTai() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1 ).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+}
+// Hàm lấy danh sách tất cả các tài khoản
+function layDanhSachTaiKhoan() {
+    const duLieu = localStorage.getItem(KEY_ACCOUNT);
+    if (duLieu === null) {
+        return [];
+    }
     try {
-        const duLieuSession = sessionStorage.getItem("session");
-
-        if (duLieuSession) {
-            session = JSON.parse(duLieuSession);
-        } else {
-            session = null;
+        const danhSach = JSON.parse(duLieu);
+        if (Array.isArray(danhSach)) {
+            return danhSach;
         }
-        if (
-            session === null ||
-            typeof session !== "object" ||
-            !session.account_id
-        ) {
-            session = null;
-            sessionStorage.removeItem("session");
-        }
-
+        return [];
     } catch (error) {
-        console.error("Lỗi khởi tạo session:", error);
-
-        session = null;
-        sessionStorage.removeItem("session");
+        console.error("Lỗi đọc dữ liệu ACCOUNT:", error);
+        return [];
     }
 }
-
+// Lưu danh sách tài khoản vào localStorage
+function luuDanhSachTaiKhoan(danhSach) {
+    localStorage.setItem(KEY_ACCOUNT, JSON.stringify(danhSach));
+}
+// Khởi tạo sẵn tài khoản admin
 function khoiTaoTaiKhoanAdmin() {
-    let dsTk = [];
-
-    try {
-        const duLieuTk = localStorage.getItem("dsTk");
-
-        if (duLieuTk) {
-            dsTk = JSON.parse(duLieuTk);
-        }
-
-        if (!Array.isArray(dsTk)) {
-            dsTk = [];
-        }
-
-        const adminTonTai = dsTk.find(function (tk) {
-            return tk.tenDangNhap === "admin";
-        });
-
-        if (adminTonTai) {
+    const danhSach = layDanhSachTaiKhoan();
+    for (let i = 0; i < danhSach.length; i++){
+        if (danhSach[i].username === "admin") {
             return;
         }
-        const taiKhoanAdmin = {
-            account_id: 1,
-            tenDangNhap: "admin",
-            matKhau: "admin123",
-            status: "ACTIVE",
-            role: "ADMIN"
-        };
-
-        dsTk.push(taiKhoanAdmin);
-
-        localStorage.setItem("dsTk", JSON.stringify(dsTk));
-
-    } catch (error) {
-        console.error("Lỗi khởi tạo tài khoản ADMIN:", error);
     }
+    const taiKhoanAdmin = {
+        account_id: "admin_1",
+        username: "admin",
+        password: "admin123",
+        full_name: "Quản trị viên EDUKA",
+        role: "ADMIN",
+        status: "ACTIVE",
+        created_at: layThoiGianHienTai(),
+        update_at: null
+    };
+    danhSach.push(taiKhoanAdmin);
+    luuDanhSachTaiKhoan(danhSach);
 }
-
-khoiTaoTaiKhoanAdmin();
-
-function layDanhSachTaiKhoan() {
+// Lấy thông tin session hiện tại 
+function laySessionHienTai() {
+    const duLieu = sessionStorage.getItem(KEY_SESSION);
+    if (duLieu === null) {
+        return null;
+    }
     try {
-        const duLieuTaiKhoan = localStorage.getItem("dsTk");
-
-        if (duLieuTaiKhoan) {
-            return JSON.parse(duLieuTaiKhoan);
+        const session = JSON.parse(duLieu);
+        if (session && session.account_id && session.username && session.role) {
+            return session;
         }
-
-        return [];
-
+        return null;
     } catch (error) {
-        console.error("Lỗi lấy danh sách tài khoản:", error);
-        return [];
+        return null;
     }
 }
-function layTaiKhoanHienTai() {
+// Lấy đầy đủ thông tin của tài khoản đang đăng nhập
+function layTaiKhoanHienTai(){
+    const session = laySessionHienTai();
     if (session === null) {
         return null;
     }
-
-    const danhSachTaiKhoan = layDanhSachTaiKhoan();
-
-    const taiKhoan = danhSachTaiKhoan.find(function (tk) {
-        return String(tk.account_id) === String(session.account_id);
-    });
-
-    if (taiKhoan) {
-        return taiKhoan;
+    const danhSach = layDanhSachTaiKhoan();
+    for (let i = 0; i < danhSach.length; i++) {
+        if (danhSach[i].account_id === session.account_id) {
+            return danhSach[i];
+        }
     }
-
     return null;
 }
-function kiemTraDangNhap() {
-    if (session === null) {
+// Kiểm tra phiên đăng nhập đầu mỗi trang 
+function kiemTraDangNhap(){
+    const session = laySessionHienTai();
+    if (session === null){
+        alert("Bạn chưa đăng nhập! Vui lòng đăng nhập để tiếp tục.");
         window.location.href = "../pages/dangnhap.html";
         return false;
     }
-
-    const taiKhoan = layTaiKhoanHienTai();
-
-    if (taiKhoan === null) {
+    if (taiKhoa.status === "LOCKED") {
+        alert("Tài khoản của bạn đã bị khoá! Vui lòng liên hệ quản trị viên để được hỗ trợ.");
         dangXuat();
         return false;
     }
-
     return true;
 }
-
-function layAccountId() {
-    if (session === null) {
-        return null;
-    }
-
-    return session.account_id;
-}
-
-function kiemTraTaiKhoanHoatDong() {
-    const taiKhoan = layTaiKhoanHienTai();
-
-    if (taiKhoan === null) {
-        return false;
-    }
-
-    if (taiKhoan.status !== "ACTIVE") {
-        alert("Tài khoản của bạn hiện không hoạt động.");
-        dangXuat();
-        return false;
-    }
-
-    return true;
-}
-
-function kiemTraQuyenTruyCap() {
+// Kiểm tra quyền truy cập chức năng cho admin
+function kiemTraQuyenAdmin() {
     if (!kiemTraDangNhap()) {
         return false;
     }
-
-    if (!kiemTraTaiKhoanHoatDong()) {
+    const session = laySessionHienTai();
+    if (session.role !== "ADMIN") {
+        alert("Bạn không có quyền truy cập chức năng này!");
+        window.location.href = "../pages/trangchu.html";
         return false;
     }
-
     return true;
 }
-
+// Hàm đăng xuất
 function dangXuat() {
-    session = null;
-
-    sessionStorage.removeItem("session");
-
+    sessionStorage.removeItem(KEY_SESSION);
     window.location.href = "../pages/dangnhap.html";
 }
-
-khoiTaoSession();

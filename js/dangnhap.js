@@ -1,72 +1,50 @@
+if (laySessionHienTai() !== null) {
+    window.location.href = "../pages/trangchu.html";
+}
 const formDangNhap = document.getElementById("form-dang-nhap");
-const accountInput = document.getElementById("account");
+const usernameInput = document.getElementById("username");
 const passwordInput = document.getElementById("password");
 
 formDangNhap.addEventListener("submit", function (event) {
     event.preventDefault();
-    const thongTinAccount = accountInput.value.trim();
-    const matKhau = passwordInput.value;
 
-    if (thongTinAccount === "" || matKhau === "") {
-        alert("Bạn phải nhập đủ thông tin để đăng nhập!");
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value;
+    // Kiểm tra dữ liệu nhập vào
+    if (username === "" || password === "") {
+        alert("Bạn phải nhập đầy đủ thông tin để đăng nhập!");
         return;
     }
-    let dsTk = [];
-
-    try {
-        const duLieuTk = localStorage.getItem("dsTk");
-
-        if (duLieuTk) {
-            dsTk = JSON.parse(duLieuTk);
-        }
-
-        if (!Array.isArray(dsTk)) {
-            alert("Dữ liệu tài khoản không hợp lệ!");
-            return;
-        }
-
-    } catch (error) {
-        console.error("Lỗi đọc danh sách tài khoản:", error);
-        alert("Không thể đọc dữ liệu tài khoản!");
-        return;
-    }
-
-    let taiKhoanTimDuoc = null;
-
-    for (let i = 0; i < dsTk.length; i++) {
-
-        if ( dsTk[i].tenDangNhap.toLowerCase() === thongTinAccount.toLowerCase()) {
-            taiKhoanTimDuoc = dsTk[i];
+    // Tìm tài khoản trong danh sách
+    const danhSachTaiKhoan = layDanhSachTaiKhoan();
+    let taiKhoanTimThay = null;
+    for (let i = 0; i < danhSachTaiKhoan.length; i++) {
+        if (danhSachTaiKhoan[i].username.toLowerCase() === username.toLowerCase()) {
+            taiKhoanTimThay = danhSachTaiKhoan[i];
             break;
         }
     }
-
-    if (taiKhoanTimDuoc === null) {
-        alert("Không tìm thấy tài khoản!");
+    if (taiKhoanTimThay === null) {
+        alert("Tên đăng nhập không tồn tại!");
         return;
     }
-
-    if (matKhau !== taiKhoanTimDuoc.matKhau) {
-        alert("Mật khẩu vừa nhập không chính xác!");
+    // Kiểm tra mật khẩu
+    if ( password !== taiKhoanTimThay.password) {
+        alert("Mật khẩu không đúng!");
         return;
     }
-
-    if (taiKhoanTimDuoc.status !== "ACTIVE") {
-        alert("Tài khoản của bạn hiện không hoạt động!");
+    // Kiểm tra status tài khoản
+    if (taiKhoanTimThay.status === "LOCKED") {
+        alert("Tài khoản của bạn đã bị khoá! Vui lòng liên hệ quản trị viên để được hỗ trợ.");
         return;
     }
-
-    const sessionMoi = {
-        account_id: taiKhoanTimDuoc.account_id
+    // Lưu thông tin đăng nhập vào sessionStorage
+    const session = {
+        account_id: taiKhoanTimThay.account_id,
+        username: taiKhoanTimThay.username,
+        role: taiKhoanTimThay.role
     };
-
-    try {
-        sessionStorage.setItem("session", JSON.stringify(sessionMoi));
-    } catch (error) {
-        console.error("Lỗi tạo phiên đăng nhập:", error);
-        alert("Không thể đăng nhập. Vui lòng thử lại!");
-        return;
-    }
-
+    sessionStorage.setItem(KEY_SESSION, JSON.stringify(session));
+    alert("Đăng nhập thành công!");
     window.location.href = "../pages/trangchu.html";
-});
+})
