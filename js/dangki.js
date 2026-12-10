@@ -1,51 +1,52 @@
+if (laySessionHienTai() !== null) {
+    window.location.href = "../pages/trangchu.html";
+}
 const formDangKi = document.getElementById("form-dang-ki");
-const nameAccountInput = document.getElementById("name-account");
-const emailInput = document.getElementById("email");
+const fullNameInput = document.getElementById("full-name");
+const usernameInput = document.getElementById("username");
 const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirm-password");
-formDangKi.addEventListener("submit", function (event) {
+
+formDangKi.addEventListener("submit", function (event){
     event.preventDefault();
-
-    const tenDangNhap = nameAccountInput.value;
-    const email = emailInput.value;
-    const matKhau = passwordInput.value;
-    const xacNhanMk = confirmPasswordInput.value;
-
-    if (tenDangNhap === "" || email === "" || matKhau === "" || xacNhanMk === "") {
-        thongBaoThieuThongTin.style.display = "flex";
+    const fullName = fullNameInput.value.trim();
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value;
+    const confirmPassword = confirmPasswordInput.value;
+    // Kiểm tra dữ liệu nhập vào
+    if (fullName === "" || username === "" || password === "" || confirmPassword === "") {
+        alert("Bạn phải nhập đầy đủ thông tin để đăng ký!");
         return;
     }
-
-    if (matKhau !== xacNhanMk) {
-        alert("Mật khẩu xác nhận không khớp!!!")
+    if (password !== confirmPassword) {
+        alert("Mật khẩu xác nhận không khớp!");
         return;
     }
-
-    const duLieuTk = localStorage.getItem("dsTk");
-
-    let dsTk = [];
-
-    if (duLieuTk) {
-        dsTk = JSON.parse(duLieuTk);
-    }
-    for (let i = 0; i < dsTk.length; i++) {
-        if (dsTk[i].tenDangNhap === tenDangNhap) {
-            alert("Tên đăng nhập đã tồn tại!!!")
+    // Lấy danh sách tài khoản để kiểm tra username
+    const danhSachTaiKhoan = layDanhSachTaiKhoan();
+    for (let i = 0; i < danhSachTaiKhoan.length; i++) {
+        if (danhSachTaiKhoan[i].username.toLowerCase() === username.toLowerCase()) {
+            alert("Tên đăng nhập đã tồn tại! Vui lòng chọn tên khác.");
             return;
         }
-        if (dsTk[i].email === email) {
-            alert("Email đã được sử dụng!!!")
-            return;
-        }
-
     }
-    const tkMoi = {
-        tenDangNhap: tenDangNhap,
-        email: email,
-        matKhau: matKhau
+    // Sinh id mới
+    const accountIdMoi = "user_" + (danhSachTaiKhoan.length + 1);
+    // Tạo đối tượng tài khoản mới
+    const taiKhoanMoi = {
+        account_id: accountIdMoi,
+        username: username,
+        password: password,
+        full_name: fullName,
+        role: "USER",
+        status: "ACTIVE",
+        bio: null,
+        created_at: layThoiGianHienTai(),
+        updated_at: null
     };
-
-    dsTk.push(tkMoi);
-    localStorage.setItem("dsTk", JSON.stringify(dsTk));
-    thongBaoDangKi.style.display = "flex";
-});
+    // Thêm tài khoản mới vào danh sách và lưu vào localStorage
+    danhSachTaiKhoan.push(taiKhoanMoi);
+    luuDanhSachTaiKhoan(danhSachTaiKhoan);
+    alert("Đăng ký thành công! Bạn có thể đăng nhập ngay bây giờ.");
+    window.location.href = "../pages/dangnhap.html";
+})
