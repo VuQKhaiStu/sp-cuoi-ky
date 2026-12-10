@@ -7,7 +7,7 @@
     <title>Document</title>
     <link rel="stylesheet" href="../css/chung.css">
     <link rel="stylesheet" href="../css/trangchu.css">
-    <link rel="stylesheet" href="../css/banbe.css">
+    <link rel="stylesheet" href="../css/dangbai.css">
 
 </head>
 
@@ -49,6 +49,10 @@
                     <a href="hoso.html">Hồ sơ</a>
                 </div>
                 <div class="dieu-huong">
+                    <img class="icon" src="../assets/icons/bai-kiem-duyet.png" alt="kiemduyet">
+                    <a href="#">Bài viết chờ duyệt</a>
+                </div>
+                <div class="dieu-huong">
                     <img class="icon" src="/assets/icons/kiemduyet.png" alt="kiemduyet">
                     <a href="dangxuat.html">Kiểm duyệt</a>
                 </div>
@@ -63,8 +67,41 @@
 
         </aside>
         <div class="noi-dung-chinh">
-            <div class="dang-bai">
+            <div class="form-dang-bai">
 
+                <a href="trangchu.html">
+                    <h2>Đăng bài viết</h2>
+                </a>
+                <form>
+                    <div class="form-tieu-de">
+                        <label for="tieu-de">Tiêu đề bài viết *</label>
+
+                        <input type="text" placeholder="Nhập tiêu đề bài viết..." id="tieu-de" required>
+
+                    </div>
+                    <div class="form-noi-dung">
+                        <label for="noi-dung">Nội dung bài viết *</label>
+                        <textarea placeholder="Nội dung bài viết" id="noi-dung" required col="10"></textarea>
+                    </div>
+                    <div class="form-loai-bai-viet">
+                        <label>Loại bài viết </label>
+                        <div>
+                            <button>Bài viết</button>
+                            <button>Tài liệu</button>
+                        </div>
+
+                    </div>
+                    <div class="form-hien-thi">
+                        <label for="the-loai">Cài đặt hiển thị: </label>
+                        <select id="the-loai" name="the-loai">
+
+                            <option value="giao-trinh">Công khai</option>
+                            <option value="tai-lieu">Bạn bè </option>
+                            <option value="bai-viet">Chỉ mình tôi</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="dang-bai">Đăng bài</button>
+                </form>
             </div>
         </div>
     </main>
