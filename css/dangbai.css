@@ -96,7 +96,12 @@ label {
     cursor: pointer;
 
 }
-
+.form-loai-bai-viet>div>button.active {
+    background-color: #000080;
+    color: white;
+    border-color: #000080;
+    font-weight: bold;
+}
 #the-loai {
     padding: 10px;
     border-radius: 10px;
@@ -121,5 +126,5 @@ label {
 }
 
 #dang-bai:hover {
-    background-color: #1877f2;
+    background-color: #b1c4df;
 }
