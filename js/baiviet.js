@@ -55,7 +55,7 @@ function khoiTaoBaiVietMau(){
             author_id: "admin_1",
             title: "Giáo trình môn học Toán rời rạc",
             content: "Học phần Toán rời rạc đang được giảng dạy theo đúng nội dung trong giáo trình này, số trang của Chương 5 là 60 trong tổng khoảng 200 trang. Giá bìa là 104.000 đồng. Lưu ý: Sách thuộc bản quyền của NXB Đại học Sư phạm Hà Nội và tập thể tác giả.",
-            file_url: "../assets/Muc luc_GT Toan roi rac_2026.pdf",
+            file_url: "assets/Muc luc_GT Toan roi rac_2026.pdf",
             post_type: "DOCUMENT",
             visibility: "PUBLIC",
             status: "APPROVED",

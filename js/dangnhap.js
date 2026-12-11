@@ -34,7 +34,7 @@ formDangNhap.addEventListener("submit", function (event) {
         return;
     }
     // Kiểm tra status tài khoản
-    if (taiKhoanTimThay.status === "LOCKED") {
+    if (taiKhoanTimThay.status !== "ACTIVE") {
         alert("Tài khoản của bạn đã bị khoá! Vui lòng liên hệ quản trị viên để được hỗ trợ.");
         return;
     }

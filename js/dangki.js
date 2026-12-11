@@ -7,7 +7,7 @@ const usernameInput = document.getElementById("username");
 const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirm-password");
 
-formDangKi.addEventListener("submit", function (event){
+formDangKi.addEventListener("submit", function (event) {
     event.preventDefault();
     const fullName = fullNameInput.value.trim();
     const username = usernameInput.value.trim();
@@ -31,7 +31,17 @@ formDangKi.addEventListener("submit", function (event){
         }
     }
     // Sinh id mới
-    const accountIdMoi = "user_" + (danhSachTaiKhoan.length + 1);
+    let maxSo = 0;
+    for (let i = 0; i < danhSachTaiKhoan.length; i++) {
+        const idHienTai = danhSachTaiKhoan[i].account_id;
+        if (idHienTai.startsWith("user_")) {
+            const phanSo = Number(idHienTai.replace("user_", ""));
+            if (phanSo > maxSo) {
+                maxSo = phanSo;
+            }
+        }
+    }
+    const accountIdMoi = "user_" + (maxSo + 1);
     // Tạo đối tượng tài khoản mới
     const taiKhoanMoi = {
         account_id: accountIdMoi,

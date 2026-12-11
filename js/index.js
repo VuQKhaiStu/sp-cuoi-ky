@@ -52,7 +52,7 @@ function hienThiBaiVietCongKhai (){
         if (bv.post_type === "DOCUMENT" && bv.file_url){
             linkTaiLieuHtml = `
                 <p style="margin-top: 10px;">
-                    <a href=${bv.file_url} target="_blank" style="color: #0066cc; font-weight:bold;"> 
+                    <a href="${bv.file_url}" target="_blank" style="color: #0066cc; font-weight:bold;"> 
                         Xem tài liệu đính kèm
                     </a>
                 </p>`
