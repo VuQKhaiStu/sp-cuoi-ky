@@ -32,7 +32,7 @@ function timThongTinTacGia(author_id) {
     return null;
 }
 // Hàm sinh mã post_id mới 
-function taoPostIdMoi() {
+function taoPostIdMoi(danhSachBaiViet) {
     let maxSo = 0;
     for (let i = 0; i < danhSachBaiViet.length; i++) {
         const idHienTai = danhSachBaiViet[i].post_id;

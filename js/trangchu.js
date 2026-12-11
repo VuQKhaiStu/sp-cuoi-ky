@@ -33,7 +33,7 @@ function hienThiDanhSachBaiVietTrangChu() {
 
     const baiVietHopLe = [];
     for (let i = tatCaBaiViet.length - 1; i >= 0; i--) {
-        if (coQuyenXemBaiViet(tatCaBaiViet[i], accountIdHienTai)) {
+        if (kiemTraQuyenXemBaiViet(tatCaBaiViet[i], accountIdHienTai)) {
             baiVietHopLe.push(tatCaBaiViet[i]);
         }
     }
@@ -50,7 +50,7 @@ function hienThiDanhSachBaiVietTrangChu() {
     let html = "";
     for (let i = 0; i < baiVietHopLe.length; i++) {
         const bv = baiVietHopLe[i];
-        const tacGia = layThongTinTacGia(bv.author_id);
+        const tacGia = timThongTinTacGia(bv.author_id);
         const tenTacGia = tacGia ? tacGia.full_name : "Người dùng EDUKA";
         const loaiBai = bv.post_type === "DOCUMENT" ? "Tài liệu" : "Thảo luận";
         const cheDoHienThi = layNhanCheDoHienThi(bv.visibility);

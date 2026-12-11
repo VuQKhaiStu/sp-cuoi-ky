@@ -45,7 +45,7 @@ function hienThiBaiVietCongKhai (){
     let html = "";
     for (let i = 0; i < baiVietCongKhai.length; i++){
         const bv = baiVietCongKhai[i];
-        const tacGia = layThongTinTacGia(bv.author_id);
+        const tacGia = timThongTinTacGia(bv.author_id);
         const tenTacGia = tacGia ? tacGia.full_name : "Người dùng EDUKA";
         const loaiBai = bv.post_type === "DOCUMENT" ? "Tài liệu" : "Thảo luận";
         let linkTaiLieuHtml = "";
@@ -72,7 +72,7 @@ function hienThiBaiVietCongKhai (){
             </div>
         `;
     }
-    dsBaiVietPublicDiv.html = html;
+    dsBaiVietPublicDiv.innerHTML = html;
 }
 hienThiBaiVietCongKhai();
 
