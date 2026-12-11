@@ -96,7 +96,7 @@ function kiemTraQuanHe(userId1, userId2){
                 (item.user1_id === userId1 && item.user2_id === userId2) ||
                 (item.user1_id === userId2 && item.user2_id === userId1)
             ) {
-                return false;
+                return true;
             }
         }
         return false;
