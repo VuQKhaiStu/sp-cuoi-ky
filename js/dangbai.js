@@ -71,12 +71,12 @@ formTaoBaiViet.addEventListener('submit', function(event) {
         author_id: session.account_id,
         title: title,
         content: content,
-        fileUrl: fileUrl,
+        file_url: fileUrl,
         post_type: loaiBaiVietDangChon,
         visibility: visibility,
         status: "PENDING",
-        create_at: layThoiGianHienTai(),
-        update_at: null
+        created_at: layThoiGianHienTai(),
+        updated_at: null
     }
     // Lưu vào localStorage
     danhSachBaiViet.push(baiVietMoi);
