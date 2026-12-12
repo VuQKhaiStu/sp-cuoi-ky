@@ -110,8 +110,8 @@ function kiemTraQuyenAdmin() {
     if (!kiemTraDangNhap()) {
         return false;
     }
-    const session = laySessionHienTai();
-    if (session.role !== "ADMIN") {
+    const taiKhoan = layTaiKhoanHienTai();
+    if (!taiKhoan || taiKhoan.role !== "ADMIN") {
         alert("Bạn không có quyền truy cập chức năng này!");
         window.location.href = "../pages/trangchu.html";
         return false;
