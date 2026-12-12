@@ -60,7 +60,7 @@ function hienThiBaiVietCongKhai (){
         html += `
             <div class="the-bv-public">
                 <div class="bv-public-header">
-                    <img src="assets/icons/user-mau.png" alt="avatar" class="bv-public-avatar">
+                    <img src="./assets/icons/hoso.png" alt="avatar" class="bv-public-avatar">
                     <div>
                         <b class="bv-public-tac-gia">${tenTacGia}</b>
                         <p class="bv-public-thoi-gian">${bv.created_at} • ${loaiBai}</p>
