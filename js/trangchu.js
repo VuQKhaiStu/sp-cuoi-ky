@@ -63,7 +63,7 @@ function hienThiDanhSachBaiVietTrangChu() {
         html += `
             <div class="bai-viet" id="post-${bv.post_id}">
                 <div class="bai-viet-header">
-                    <img class="avatar" src="../assets/icons/user-mau.png" alt="nguoi-dung">
+                    <img class="avatar" src="../assets/icons/hoso.png" alt="nguoi-dung">
                     <div>
                         <b>${tenTacGia}</b>
                         <p>
