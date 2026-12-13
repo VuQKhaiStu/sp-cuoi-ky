@@ -77,7 +77,7 @@ formTaoBaiViet.addEventListener('submit', function(event) {
         status: "PENDING",
         created_at: layThoiGianHienTai(),
         updated_at: null
-    }
+    }  
     // Lưu vào localStorage
     danhSachBaiViet.push(baiVietMoi);
     luuDanhSachBaiViet(danhSachBaiViet);

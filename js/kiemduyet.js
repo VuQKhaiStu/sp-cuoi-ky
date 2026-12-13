@@ -83,11 +83,11 @@ function hienThiDanhSachChoDuyet() {
     }
 
     if (danhSachPending.length === 0) {
-        danhSachChoDuyetDiv.innerHTML = `
-            <div class="the-bai-cho-duyet thong-bao-rong">
-                <p>Hiện tại không có bài viết nào đang chờ kiểm duyệt.</p>
-            </div>
-        `;
+        // danhSachChoDuyetDiv.innerHTML = `
+        //     <div class="the-bai-cho-duyet thong-bao-rong">
+        //         <p>Hiện tại không có bài viết nào đang chờ kiểm duyệt.</p>
+        //     </div>
+        // `;
         return;
     }
 
@@ -295,11 +295,11 @@ function hienThiDanhSachBaoCao() {
     }
 
     if (danhSachCanXuLy.length === 0) {
-        danhSachBaoCaoDiv.innerHTML = `
-            <div class="the-bai-cho-duyet thong-bao-rong">
-                <p>Hiện tại không có báo cáo vi phạm nào đang chờ xử lý.</p>
-            </div>
-        `;
+        // danhSachBaoCaoDiv.innerHTML = `
+        //     <div class="the-bai-cho-duyet thong-bao-rong">
+        //         <p>Hiện tại không có báo cáo vi phạm nào đang chờ xử lý.</p>
+        //     </div>
+        // `;
         return;
     }
 
@@ -313,7 +313,7 @@ function hienThiDanhSachBaoCao() {
         const tenNguoiBaoCao = nguoiBaoCao ? `${nguoiBaoCao.full_name} (@${nguoiBaoCao.username})` : rp.reporter_id;
         const lyDoBaoCao = rp.detail ? rp.detail : "Không có mô tả chi tiết";
 
-        let noiDungBaiHtml = `<p style="color: #dc3545;"><i>(Bài viết này đã bị xóa khỏi hệ thống)</i></p>`;
+        // let noiDungBaiHtml = `<p style="color: #dc3545;"><i>(Bài viết này đã bị xóa khỏi hệ thống)</i></p>`;
         if (bv) {
             const tacGia = timThongTinTacGia(bv.author_id);
             const tenTacGia = tacGia ? `${tacGia.full_name} (@${tacGia.username})` : bv.author_id;
@@ -321,49 +321,49 @@ function hienThiDanhSachBaoCao() {
                 ? `<br><a href="${bv.file_url}" target="_blank">Xem đường dẫn tài liệu đính kèm</a>`
                 : "";
 
-            noiDungBaiHtml = `
-                <div class="bai-viet-header">
-                    <img class="avatar" src="../assets/icons/hoso.png" alt="nguoi-dung">
-                    <div>
-                        <b>${tenTacGia}</b>
-                        <p><span>Mã bài: ${bv.post_id} • </span><span>${bv.created_at}</span></p>
-                    </div>
-                </div>
-                <div class="bai-viet-body">
-                    <h1>${bv.title}</h1>
-                    <p>${bv.content}</p>
-                    ${linkTaiLieu}
-                </div>
-            `;
+            // noiDungBaiHtml = `
+            //     <div class="bai-viet-header">
+            //         <img class="avatar" src="../assets/icons/hoso.png" alt="nguoi-dung">
+            //         <div>
+            //             <b>${tenTacGia}</b>
+            //             <p><span>Mã bài: ${bv.post_id} • </span><span>${bv.created_at}</span></p>
+            //         </div>
+            //     </div>
+            //     <div class="bai-viet-body">
+            //         <h1>${bv.title}</h1>
+            //         <p>${bv.content}</p>
+            //         ${linkTaiLieu}
+            //     </div>
+            // `;
         }
 
-        html += `
-            <div class="the-bai-cho-duyet" id="rp-${rp.report_id}">
-                <div class="khung-ly-do-bao-cao">
-                    <p><b>Người báo cáo:</b> ${tenNguoiBaoCao} • <span>${rp.created_at}</span></p>
-                    <p><b>Lý do báo cáo:</b> ${lyDoBaoCao}</p>
-                </div>
+        // html += `
+        //     <div class="the-bai-cho-duyet" id="rp-${rp.report_id}">
+        //         <div class="khung-ly-do-bao-cao">
+        //             <p><b>Người báo cáo:</b> ${tenNguoiBaoCao} • <span>${rp.created_at}</span></p>
+        //             <p><b>Lý do báo cáo:</b> ${lyDoBaoCao}</p>
+        //         </div>
 
-                ${noiDungBaiHtml}
+        //         ${noiDungBaiHtml}
 
-                <div class="khung-ghi-chu-kd">
-                    <label for="handling-note-${rp.report_id}">Ghi chú xử lý của Quản trị viên:</label>
-                    <input type="text" id="handling-note-${rp.report_id}" placeholder="Nhập ghi chú xử lý / yêu cầu chỉnh sửa / lý do xóa...">
-                </div>
+        //         <div class="khung-ghi-chu-kd">
+        //             <label for="handling-note-${rp.report_id}">Ghi chú xử lý của Quản trị viên:</label>
+        //             <input type="text" id="handling-note-${rp.report_id}" placeholder="Nhập ghi chú xử lý / yêu cầu chỉnh sửa / lý do xóa...">
+        //         </div>
 
-                <div class="nhom-nut-kiem-duyet">
-                    <button type="button" class="btn-kd btn-duyet" onclick="xuLyBaoCaoViPham('${rp.report_id}', 'REJECT_REPORT')">
-                        Từ chối báo cáo (Giữ bài)
-                    </button>
-                    <button type="button" class="btn-kd btn-yeu-cau-sua" onclick="xuLyBaoCaoViPham('${rp.report_id}', 'REQUEST_EDIT')">
-                        Yêu cầu tác giả sửa
-                    </button>
-                    <button type="button" class="btn-kd btn-tu-choi" onclick="xuLyBaoCaoViPham('${rp.report_id}', 'DELETE_POST')">
-                        Xóa bài viết vi phạm
-                    </button>
-                </div>
-            </div>
-        `;
+        //         <div class="nhom-nut-kiem-duyet">
+        //             <button type="button" class="btn-kd btn-duyet" onclick="xuLyBaoCaoViPham('${rp.report_id}', 'REJECT_REPORT')">
+        //                 Từ chối báo cáo (Giữ bài)
+        //             </button>
+        //             <button type="button" class="btn-kd btn-yeu-cau-sua" onclick="xuLyBaoCaoViPham('${rp.report_id}', 'REQUEST_EDIT')">
+        //                 Yêu cầu tác giả sửa
+        //             </button>
+        //             <button type="button" class="btn-kd btn-tu-choi" onclick="xuLyBaoCaoViPham('${rp.report_id}', 'DELETE_POST')">
+        //                 Xóa bài viết vi phạm
+        //             </button>
+        //         </div>
+        //     </div>
+        // `;
     }
 
     danhSachBaoCaoDiv.innerHTML = html;

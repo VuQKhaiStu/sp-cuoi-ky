@@ -96,7 +96,7 @@ label {
     cursor: pointer;
 
 }
-.form-loai-bai-viet>div>button.active {
+.form-loai-bai-viet>div>button:focus {
     background-color: #000080;
     color: white;
     border-color: #000080;
