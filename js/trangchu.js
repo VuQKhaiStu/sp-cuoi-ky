@@ -12,7 +12,7 @@ btnMenu.addEventListener("click", function () {
     menu.style.display = "";
     btnMenu.style.display = "none";
 });
-if (btnDangXuat){
+if (btnDangXuat) {
     btnDangXuat.addEventListener("click", function (event) {
         event.preventDefault();
         if (confirm("Bạn có chắc chắn muốn đăng xuất?")) {
@@ -79,14 +79,14 @@ function hienThiDanhSachBaiVietTrangChu() {
                     ${linkTaiLieuHtml}
                 </div>
                 <div class="btn-tac-dong">
-                    <button type="button" class="btn">
-                        <img class="icon" src="../assets/icons/like.png" alt="like"> Thích
+                    <button type="button" class="btn" id="like">
+                        <img class="icon" src="../assets/icons/like.png" alt="like" > Thích
                     </button>
                     <button type="button" class="btn">
                         <img class="icon" src="../assets/icons/comment.png" alt="comment"> Bình luận
                     </button>
                     <button type="button" class="btn">
-                        <img class="icon" src="../assets/icons/share.png" alt="share"> Lưu bài
+                        <img class="icon" src="../assets/icons/luubai.png" alt="share"> Lưu bài
                     </button>
                     <button type="button" class="btn">
                         <img class="icon" src="../assets/icons/bao-cao.png" alt="report"> Báo cáo
