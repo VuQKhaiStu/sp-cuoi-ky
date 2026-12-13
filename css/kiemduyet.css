@@ -1,0 +1,146 @@
+.khung-kiem-duyet {
+    width: 100%;
+}
+
+.tieu-de-trang-kd {
+    color: #000080;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.mo-ta-trang-kd {
+    color: #555555;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.the-bai-cho-duyet {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #cccccc;
+    box-shadow: 0px 4px 10px #cccccc;
+}
+
+.nhan-trang-thai-pending {
+    display: inline-block;
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-left: auto;
+}
+
+.khung-ghi-chu-kd {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eeeeee;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.khung-ghi-chu-kd label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #000080;
+}
+
+.khung-ghi-chu-kd input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #cccccc;
+    font-size: 15px;
+    outline: none;
+}
+
+.khung-ghi-chu-kd input:focus {
+    border-color: #000080;
+}
+
+.nhom-nut-kiem-duyet {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.btn-kd {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.btn-duyet {
+    background-color: #28a745;
+}
+
+.btn-duyet:hover {
+    background-color: #218838;
+}
+
+.btn-yeu-cau-sua {
+    background-color: #e0a800;
+    color: #212529;
+}
+
+.btn-yeu-cau-sua:hover {
+    background-color: #c69500;
+}
+
+.btn-tu-choi {
+    background-color: #dc3545;
+}
+
+.btn-tu-choi:hover {
+    background-color: #c82333;
+}
+
+.an-khoi {
+    display: none;
+}
+
+.thanh-tab-kd {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #dddddd;
+    padding-bottom: 12px;
+}
+
+.btn-tab-kd {
+    padding: 10px 20px;
+    border: 1px solid #000080;
+    background-color: #ffffff;
+    color: #000080;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-tab-kd.active {
+    background-color: #000080;
+    color: #ffffff;
+}
+
+.khung-ly-do-bao-cao {
+    background-color: #fff5f5;
+    border-left: 4px solid #dc3545;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.khung-ly-do-bao-cao p {
+    margin: 4px 0;
+    font-size: 15px;
+    color: #333333;
+}

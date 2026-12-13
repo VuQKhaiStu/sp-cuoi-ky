@@ -96,19 +96,20 @@ label {
     cursor: pointer;
 
 }
-.form-loai-bai-viet>div>button:focus {
+.form-loai-bai-viet>div>button.active {
     background-color: #000080;
     color: white;
     border-color: #000080;
     font-weight: bold;
 }
-#the-loai {
+
+#pham-vi {
     padding: 10px;
     border-radius: 10px;
     border: 1px solid #ccc;
 }
 
-#the-loai:focus {
+#pham-vi:focus {
     border: 1px solid black;
 }
 
