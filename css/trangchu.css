@@ -1,6 +1,5 @@
 header {
     display: flex;
-    /* justify-content: center; */
     align-items: center;
     gap: 15px;
     padding: 20px;
@@ -180,28 +179,19 @@ nav a {
     gap: 20px;
     min-width: fit-content;
     padding: 10px 10px;
-    /* height: 100vh; */
 }
 
 .dieu-huong:hover {
-    /* transform: scale(1.1); */
     background-color: #ccc;
-    /* padding: 0 7px; */
     border-radius: 10px;
-    /* display: block; */
 
 }
 
 .dieu-huong:active {
     background-color: #ccc;
-    /* padding: 0 7px; */
     border-radius: 10px;
 }
 
-/* #trang-chu {
-    background-color: #ccc;
-    border-radius: 10px;
-} */
 
 #dang-xuat {
     display: flex;
@@ -227,7 +217,6 @@ nav a {
     justify-content: flex-start;
     align-items: flex-start;
     gap: 25px;
-    /* position: relative; */
     background-color: white;
     padding: 10px 20px;
     border-radius: 10px;
@@ -357,4 +346,13 @@ nav a {
 .btn:hover {
     background-color: #ccc;
     border-radius: 10px;
+}
+.btn-da-like {
+    color: #0066cc;
+    font-weight: bold;
+}
+
+.btn-da-luu {
+    color: #000080;
+    font-weight: bold;
 }
