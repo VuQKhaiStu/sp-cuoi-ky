@@ -99,6 +99,14 @@ function hienThiDanhSachChoDuyet() {
             danhSachPending.push(tatCaBaiViet[i]);
         }
     }
+    for (let i = tatCaBaiViet.length - 1; i >= 0; i--) {
+        if (tatCaBaiViet[i].status === "PENDING") {
+            danhSachPending.push(tatCaBaiViet[i]);
+        }
+    }
+    if (demChoDuyetSpan) {
+        demChoDuyetSpan.textContent = danhSachPending.length;
+    }
 
     if (danhSachPending.length === 0) {
         danhSachChoDuyetDiv.innerHTML = `
