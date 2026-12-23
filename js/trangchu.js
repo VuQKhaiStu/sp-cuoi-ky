@@ -2,6 +2,11 @@ const btnDauHuy = document.getElementById("dau-huy");
 const menu = document.getElementById("menu");
 const btnMenu = document.getElementById("btn-menu");
 const btnDangXuat = document.getElementById("btn-dang-xuat");
+const menuKiemDuyet = document.getElementById("menu-kiem-duyet");
+const sessionMenu = laySessionHienTai();
+if (menuKiemDuyet && (!sessionMenu || sessionMenu.role !== "ADMIN")) {
+    menuKiemDuyet.style.display = "none";
+}
 btnDauHuy.addEventListener("click", function () {
     menu.style.display = "none";
     btnMenu.style.display = "block";
