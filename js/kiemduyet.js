@@ -28,6 +28,17 @@ tabBaoCao.addEventListener("click", function () {
     danhSachChoDuyetDiv.classList.add("an-khoi");
 });
 
+function laAdminHopLe() {
+    const taiKhoan = layTaiKhoanHienTai();
+    if (!taiKhoan) {
+        return false;
+    }
+    if (taiKhoan.status !== "ACTIVE") {
+        return false;
+    }
+    return taiKhoan.role === "ADMIN";
+}
+
 // Lấy danh sách lịch sử kiểm duyệt từ localStorage (Bảng MODERATION_HISTORY)
 function layLichSuKiemDuyet() {
     const duLieu = localStorage.getItem(KEY_MODERATION_HISTORY);
@@ -68,6 +79,13 @@ function taoHistoryIdMoi(danhSachLichSu) {
 
 // Hiển thị danh sách bài viết có status === "PENDING"
 function hienThiDanhSachChoDuyet() {
+    if (!laAdminHopLe()) {
+        return;
+    }
+    if (!danhSachChoDuyetDiv) {
+        return;
+    }
+
     if (!danhSachChoDuyetDiv) {
         return;
     }
@@ -152,11 +170,11 @@ function hienThiDanhSachChoDuyet() {
 //  Hàm xử lý chung cho 3 hành động: APPROVE (2.7.1), REQUEST_EDIT (2.7.2), REJECT (2.7.3)
 function xuLyKiemDuyetBaiViet(postId, action) {
     // Bước 1: Kiểm tra quyền quản trị (role === "ADMIN")
-    const session = laySessionHienTai();
-    if (!session || session.role !== "ADMIN") {
-        alert("Bạn không có quyền thực hiện chức năng kiểm duyệt!");
+    if (!laAdminHopLe()) {
+        alert("Bạn không có quyền thực hiện chức năng này!");
         return;
     }
+    const taiKhoanAdmin = layTaiKhoanHienTai();
 
     // Bước 2: Tìm bài viết trong POST theo post_id và kiểm tra status === "PENDING"
     const danhSachBaiViet = layDanhSachBaiViet();
@@ -253,6 +271,9 @@ function luuDanhSachReportProcessing(danhSach) {
 
 // --- HIỂN THỊ DANH SÁCH BÁO CÁO CHỜ XỬ LÝ (Mục 2.6) ---
 function hienThiDanhSachBaoCao() {
+    if (!laAdminHopLe()) {
+        return;
+    }
     const dsReport = layDanhSachReport();
     const dsProcessing = layDanhSachReportProcessing();
     const dsBaiViet = layDanhSachBaiViet();
@@ -371,11 +392,11 @@ function hienThiDanhSachBaoCao() {
 
 // --- XỬ LÝ 3 HÀNH ĐỘNG BÁO CÁO VI PHẠM (Mục 2.6.2, 2.6.3, 2.6.4) ---
 function xuLyBaoCaoViPham(reportId, hanhDong) {
-    const session = laySessionHienTai();
-    if (!session || session.role !== "ADMIN") {
-        alert("Bạn không có quyền truy cập chức năng này!");
+    if (!laAdminHopLe()) {
+        alert("Bạn không có quyền thực hiện chức năng này!");
         return;
     }
+    const taiKhoanAdmin = layTaiKhoanHienTai();
 
     const dsReport = layDanhSachReport();
     const dsProcessing = layDanhSachReportProcessing();
