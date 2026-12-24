@@ -2,10 +2,10 @@ const btnDauHuy = document.getElementById("dau-huy");
 const menu = document.getElementById("menu");
 const btnMenu = document.getElementById("btn-menu");
 const btnDangXuat = document.getElementById("btn-dang-xuat");
-const menuKiemDuyet = document.getElementById("kiem-duyet");
+const kiemDuyet = document.getElementById("kiem-duyet");
 const sessionMenu = laySessionHienTai();
-if (KiemDuyet && (!sessionMenu || sessionMenu.role !== "ADMIN")) {
-    KiemDuyet.style.display = "none";
+if (kiemDuyet && (!sessionMenu || sessionMenu.role !== "ADMIN")) {
+    kiemDuyet.style.display = "none";
 }
 btnDauHuy.addEventListener("click", function () {
     menu.style.display = "none";
