@@ -4,8 +4,8 @@ const btnMenu = document.getElementById("btn-menu");
 const btnDangXuat = document.getElementById("btn-dang-xuat");
 const menuKiemDuyet = document.getElementById("kiem-duyet");
 const sessionMenu = laySessionHienTai();
-if (menuKiemDuyet && (!sessionMenu || sessionMenu.role !== "ADMIN")) {
-    menuKiemDuyet.style.display = "none";
+if (KiemDuyet && (!sessionMenu || sessionMenu.role !== "ADMIN")) {
+    KiemDuyet.style.display = "none";
 }
 btnDauHuy.addEventListener("click", function () {
     menu.style.display = "none";

@@ -43,7 +43,7 @@ function taoPostIdMoi(danhSachBaiViet) {
     }
     return "POST_" + (maxSo + 1);
 }
-const KEY_FRIENDSHIP = "FRIENDSHIP";
+
 function khoiTaoBaiVietMau(){
     const danhSach = layDanhSachBaiViet();
     if (danhSach.length > 0){
@@ -79,31 +79,7 @@ function khoiTaoBaiVietMau(){
     luuDanhSachBaiViet(baiVietMau);
 }
 khoiTaoBaiVietMau();
-// Kiểm tra 2 tài khoản có phải là bạn bè không
-function kiemTraQuanHe(userId1, userId2){
-    const duLieu = localStorage.getItem(KEY_FRIENDSHIP);
-    if (duLieu === null){
-        return false;
-    }
-    try {
-        const danhSachBanBe = JSON.parse(duLieu);
-        if (!Array.isArray(danhSachBanBe)){
-            return false;
-        }
-        for (let i = 0; i < danhSachBanBe.length; i++ ){
-            const item = danhSachBanBe[i];
-            if (
-                (item.user1_id === userId1 && item.user2_id === userId2) ||
-                (item.user1_id === userId2 && item.user2_id === userId1)
-            ) {
-                return true;
-            }
-        }
-        return false;
-    } catch (error) {
-        return false;
-    }
-}
+  
 // Kiểm tra người dùng hiện tại xem có quyền xem bài viết không
 function kiemTraQuyenXemBaiViet (baiViet, accountIdHienTai){
     // Hiển thị nhưng bài viết được duyệt
@@ -117,9 +93,9 @@ function kiemTraQuyenXemBaiViet (baiViet, accountIdHienTai){
     // Chế độ friends
     if (baiViet.visibility === "FRIENDS"){
         if (baiViet.author_id === accountIdHienTai){
-            return true;
+            return baiViet.author_id === accountIdHienTai;
         }
-        return kiemTraQuanHe(baiViet.author_id, accountIdHienTai);
+        
     }
     // Chế độ only me
     if (baiViet.visibility === "ONLY_ME"){
