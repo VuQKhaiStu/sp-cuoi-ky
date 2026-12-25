@@ -86,10 +86,6 @@ function hienThiDanhSachChoDuyet() {
         return;
     }
 
-    if (!danhSachChoDuyetDiv) {
-        return;
-    }
-
     const tatCaBaiViet = layDanhSachBaiViet();
     const danhSachPending = [];
 

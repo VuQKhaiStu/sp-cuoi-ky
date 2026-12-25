@@ -342,6 +342,7 @@ footer>p {
     color: white;
     cursor: pointer;
 }
+
 #bv-public {
     background-color: #f5f5f5;
     padding: 40px 200px;
@@ -382,4 +383,50 @@ footer>p {
 #trang-thai-trong>p {
     font-size: 16px;
     line-height: 1.5;
+}
+
+#ds-bv-public {
+    display: flex;
+
+}
+
+.the-bv-public {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    box-shadow: 0px 4px 10px #ccc;
+}
+
+.bv-public-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.bv-public-header>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+}
+
+.the-bv-public>h3 {
+    font-size: 25px;
+}
+
+.the-bv-public>p {
+    font-size: 19px;
+    margin-top: 7px;
+    line-height: 1.2;
+    margin-bottom: 7px;
+}
+
+.bv-public-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+
 }
