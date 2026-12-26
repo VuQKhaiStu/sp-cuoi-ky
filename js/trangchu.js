@@ -2,6 +2,11 @@ const btnDauHuy = document.getElementById("dau-huy");
 const menu = document.getElementById("menu");
 const btnMenu = document.getElementById("btn-menu");
 const btnDangXuat = document.getElementById("btn-dang-xuat");
+const kiemDuyet = document.getElementById("kiem-duyet");
+const sessionMenu = laySessionHienTai();
+if (kiemDuyet && (!sessionMenu || sessionMenu.role !== "ADMIN")) {
+    kiemDuyet.style.display = "none";
+}
 btnDauHuy.addEventListener("click", function () {
     menu.style.display = "none";
     btnMenu.style.display = "block";
@@ -54,7 +59,13 @@ function hienThiDanhSachBaiVietTrangChu() {
         const tenTacGia = tacGia ? tacGia.full_name : "Người dùng EDUKA";
         const loaiBai = bv.post_type === "DOCUMENT" ? "Tài liệu" : "Thảo luận";
         const cheDoHienThi = layNhanCheDoHienThi(bv.visibility);
-
+        const soLuotLike = demSoLuotLike(bv.post_id);
+        const daLike = accountIdHienTai ? daLikeBaiViet(accountIdHienTai, bv.post_id) : false;
+        const daLuu = accountIdHienTai ? daLuuBaiViet(accountIdHienTai, bv.post_id) : false;
+        const classNutLike = daLike ? "btn btn-da-like" : "btn";
+        const chuNutLike = daLike ? "Đã thích" : "Thích";
+        const classNutLuu = daLuu ? "btn btn-da-luu" : "btn";
+        const chuNutLuu = daLuu ? "Đã lưu" : "Lưu bài";
         let linkTaiLieuHtml = "";
         if (bv.post_type === "DOCUMENT" && bv.file_url) {
             linkTaiLieuHtml = `<br><a href="${bv.file_url}" target="_blank">Xem tài liệu đính kèm</a>`;
@@ -79,14 +90,14 @@ function hienThiDanhSachBaiVietTrangChu() {
                     ${linkTaiLieuHtml}
                 </div>
                 <div class="btn-tac-dong">
-                    <button type="button" class="btn" id="like">
-                        <img class="icon" src="../assets/icons/like.png" alt="like" > Thích
+                    <button type="button" class="${classNutLike}" onclick="xuLyLikeBaiViet('${bv.post_id}')">
+                        <img class="icon" src="../assets/icons/like.png" alt="like"> ${chuNutLike} (${soLuotLike})
                     </button>
                     <button type="button" class="btn">
                         <img class="icon" src="../assets/icons/comment.png" alt="comment"> Bình luận
                     </button>
-                    <button type="button" class="btn">
-                        <img class="icon" src="../assets/icons/luubai.png" alt="share"> Lưu bài
+                    <button type="button" class="${classNutLuu}" onclick="xuLyLuuBaiViet('${bv.post_id}')">
+                        <img class="icon" src="../assets/icons/daluu.png" alt="save"> ${chuNutLuu}
                     </button>
                     <button type="button" class="btn">
                         <img class="icon" src="../assets/icons/bao-cao.png" alt="report"> Báo cáo

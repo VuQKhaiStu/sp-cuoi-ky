@@ -4,10 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kiểm duyệt bài viết - EDUKA</title>
+    <title>Document</title>
     <link rel="stylesheet" href="../css/chung.css">
     <link rel="stylesheet" href="../css/trangchu.css">
     <link rel="stylesheet" href="../css/kiemduyet.css">
+    <script src="../js/taikhoan.js"></script>
+    <script>
+        kiemTraQuyenAdmin();
+    </script>
 </head>
 
 <body>
@@ -66,10 +70,6 @@
                 <p class="mo-ta-trang-kd">Quản trị viên phê duyệt bài viết mới và xử lý các báo cáo vi phạm từ người
                     dùng.</p>
 
-                <p class="mo-ta-trang-kd">Quản trị viên phê duyệt bài viết mới và xử lý các báo cáo vi phạm từ người
-                    dùng.</p>
-
-
 
                 <div class="thanh-tab-kd">
                     <button type="button" class="btn-tab-kd active" id="tab-duyet-bai">
@@ -79,21 +79,13 @@
                         Báo cáo vi phạm (<span id="dem-bao-cao">0</span>)
                     </button>
                 </div>
-
-
                 <div id="danh-sach-cho-duyet"></div>
-
-
                 <div id="danh-sach-bao-cao" class="an-khoi"></div>
             </div>
         </div>
 
     </main>
 
-    <script src="../js/taikhoan.js"></script>
-    <script>
-        kiemTraQuyenAdmin();
-    </script>
     <script src="../js/baiviet.js"></script>
     <script src="../js/trangchu.js"></script>
     <script src="../js/kiemduyet.js"></script>

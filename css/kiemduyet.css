@@ -29,7 +29,7 @@
 }
 
 .nhan-trang-thai-pending {
-    display: inline-block;
+    /* display: inline-block;
     background-color: #fff3cd;
     color: #856404;
     border: 1px solid #ffeeba;
@@ -37,7 +37,7 @@
     border-radius: 8px;
     font-size: 13px;
     font-weight: bold;
-    margin-left: auto;
+    margin-left: auto; */
 }
 
 .khung-ghi-chu-kd {

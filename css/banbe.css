@@ -1,0 +1,149 @@
+.noi-dung-chinh>h1 {
+    font-size: 40px;
+    color: #000080;
+    margin-bottom: 15px;
+}
+
+.ban-be {
+    display: flex;
+    justify-content: flex-start;
+    gap: 30px;
+    border-bottom: 2px solid #DDDD;
+    margin-bottom: 15px;
+}
+
+.btn-bb {
+    background-color: transparent;
+    cursor: pointer;
+    padding: 7px 10px;
+    border: 1px solid #000080;
+    border-radius: 10px;
+    color: #000080;
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-size: 17px;
+    margin-bottom: 15px;
+
+}
+
+.ban-be>button.btn-bb.active {
+    background-color: #000080;
+    color: #ffffff;
+}
+
+.trang-ban-be {
+    display: flex;
+    gap: 15px;
+
+}
+
+.danh-sach-ban-be {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: #ccc solid 1px;
+    box-shadow: 0px 4px 10px #ccc;
+    flex: 4;
+
+}
+
+.danh-sach-ban-be>p {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #000080;
+}
+
+.danh-sach-ban-be>div {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+}
+
+.danh-sach-ban-be>div>div:nth-of-type(1) {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+}
+
+.danh-sach-ban-be>div>div:nth-of-type(1)>p:nth-of-type(1) {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.danh-sach-ban-be>div>div:nth-of-type(2) {
+    margin-left: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* gap: 5px; */
+
+}
+
+.danh-sach-ban-be>div>div:nth-of-type(2)>button {
+    background-color: transparent;
+    cursor: pointer;
+    padding: 10px 15px;
+}
+
+.danh-sach-ban-be>div>div:nth-of-type(2)>button:nth-of-type(1) {
+    border-radius: 17px;
+    border: 1px solid #DDDD;
+    font-weight: bold;
+}
+
+.danh-sach-ban-be>div>div:nth-of-type(2)>button:nth-of-type(2) {
+    border: none;
+}
+
+.goi-y-ban-be {
+    flex: 2.5;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: #ccc solid 1px;
+    box-shadow: 0px 4px 10px #ccc;
+}
+
+.goi-y-ban-be>p {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #000080;
+}
+
+.goi-y-ban-be>div {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+}
+
+.goi-y-ban-be>div>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: center;
+    /* align-items: center; */
+}
+
+.goi-y-ban-be>div>div:nth-of-type(1)>p:nth-of-type(1) {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.goi-y-ban-be>div>button {
+    background-color: transparent;
+    cursor: pointer;
+    padding: 5px 15px;
+    border-radius: 25px;
+    border: 1px solid #DDDD;
+    font-weight: bold;
+    margin-left: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

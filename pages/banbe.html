@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="../css/chung.css">
     <link rel="stylesheet" href="../css/trangchu.css">
     <link rel="stylesheet" href="../css/banbe.css">
+    <script src="../js/taikhoan.js"></script>
+    <script>
+        kiemTraDangNhap();
+    </script>
 </head>
 
 <body>
@@ -48,7 +52,7 @@
                     <img class="icon" src="../assets/icons/hoso.png" alt="hoso">
                     <a href="./hoso.html">Hồ sơ</a>
                 </div>
-                <div class="dieu-huong">
+                <div class="dieu-huong" id="kiem-duyet">
                     <img class="icon" src="../assets/icons/kiemduyet.png" alt="kiemduyet">
                     <a href="./kiemduyet.html">Kiểm duyệt</a>
                 </div>
@@ -63,17 +67,44 @@
 
         </aside>
         <div class="noi-dung-chinh">
-            <div class="dang-bai">
 
-
-
+            <h1>Bạn bè</h1>
+            <div class="ban-be">
+                <button type="button" class="btn-bb" active>Tất cả bạn bè(<span>1</span>)</button>
+                <button type="button" class="btn-bb">Đang theo dõi(<span>0</span>)</button>
+                <button type="button" class="btn-bb">Được theo dõi(<span>0</span>)</button>
             </div>
+            <div class="trang-ban-be">
+                <div class="danh-sach-ban-be">
+                    <p>Danh sách bạn bè</p>
+                    <div>
+                        <img src="../assets/images/qkhai.jpg" class="avatar">
+                        <div>
+                            <p>Quangg Khải</p>
+                            <p>Có 5 bạn chung</p>
+                        </div>
+                        <div>
+                            <button type="button">Bạn bè</button>
+                            <button><img src="../assets/icons/ba-cham.png" class="icon"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="goi-y-ban-be">
+                    <p>Gợi ý bạn bè</p>
+                    <div>
+                        <img src="../assets/icons/co-trr.png" class="avatar">
+                        <div>
+                            <p>Phạm Lan</p>
+                            <p>Có 2 bạn chung</p>
+                        </div>
+                        <button type="button">Thêm bạn bè</button>
+                    </div>
+                </div>
+            </div>
+
+
         </div>
     </main>
-    <script src="../js/taikhoan.js"></script>
-    <script>
-        kiemTraDangNhap();
-    </script>
     <script src="../js/trangchu.js"></script>
 </body>
 
