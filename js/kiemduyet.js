@@ -1,19 +1,16 @@
 const KEY_MODERATION_HISTORY = "MODERATION_HISTORY";
 const danhSachChoDuyetDiv = document.getElementById("danh-sach-cho-duyet");
-
 const KEY_REPORT = "REPORT";
 const KEY_REPORT_PROCESSING = "REPORT_PROCESSING";
 const KEY_COMMENT = "COMMENT";
 const KEY_REACTION = "REACTION";
 const KEY_SAVED_POST = "SAVED_POST";
-
 const tabDuyetBai = document.getElementById("tab-duyet-bai");
 const tabBaoCao = document.getElementById("tab-bao-cao");
 const danhSachBaoCaoDiv = document.getElementById("danh-sach-bao-cao");
 const demChoDuyetSpan = document.getElementById("dem-cho-duyet");
 const demBaoCaoSpan = document.getElementById("dem-bao-cao");
 
-// --- XỬ LÝ CHUYỂN TAB ---
 tabDuyetBai.addEventListener("click", function () {
     tabDuyetBai.classList.add("active");
     tabBaoCao.classList.remove("active");
